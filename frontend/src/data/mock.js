@@ -32,6 +32,58 @@ export const aboutContent = {
 
 export const projects = [
   {
+    "id": 8,
+    "slug": "neos-08",
+    "title": "NEOS 08",
+    "subtitle": "Restaurant éphémère",
+    "location": "Paris, France",
+    "year": "2026",
+    "category": "Pop-up store à design cinétique",
+    "heroImage": "/projects/neos-08/entree.jpg",
+    "description": "Installé sur un rooftop, NEOS 08 est un restaurant éphémère qui met en lumière le savoir-faire d'une école culinaire. Les produits cultivés sur le toit se découvrent autour d'un bar central, sous un pavillon vitré au design cinétique.",
+    "features": [
+      {
+        "title": "Pavillon Vitré",
+        "description": "Une coupole rythmée par des arches, ouverte sur le jardin et le ciel",
+        "stat": "Cinétique"
+      },
+      {
+        "title": "Bar Central",
+        "description": "Un comptoir circulaire qui place les gestes culinaires au centre de l'expérience",
+        "stat": "360°"
+      },
+      {
+        "title": "Culture sur Toit",
+        "description": "Des produits cultivés sur place par l'école culinaire",
+        "stat": "Rooftop"
+      }
+    ],
+    "materials": [
+      "Onyx",
+      "Marbre veiné",
+      "Bois",
+      "Verre teinté",
+      "Métal cuivré"
+    ],
+    "gallery": [
+      "/projects/neos-08/entree.jpg",
+      "/projects/neos-08/pavillon.jpg",
+      "/projects/neos-08/bar.jpg"
+    ],
+    "colors": [
+      "#C8703A",
+      "#8A2E1F",
+      "#E8C9A0",
+      "#2F3D22"
+    ],
+    "services": [
+      "Planification d'espace",
+      "APS/PRO/DCE",
+      "3D (Sketchup/Enscape)",
+      "Matériaux & détails"
+    ]
+  },
+  {
     id: 1,
     slug: "suite-serenite",
     title: "Sérénité",
