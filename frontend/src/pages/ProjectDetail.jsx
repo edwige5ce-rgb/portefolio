@@ -1,13 +1,12 @@
-import React, { useEffect, useState, useRef, useCallback } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { projects as mockProjects, siteConfig as mockSiteConfig } from '../data/mock';
+import Coverflow from '../components/Coverflow';
 
 const ProjectDetail = () => {
   const { slug } = useParams();
   const [scrollY, setScrollY] = useState(0);
-  const [activeSlide, setActiveSlide] = useState(0);
-  const carouselRef = useRef(null);
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
   const allProjects = Array.isArray(mockProjects) ? mockProjects : [];
@@ -16,7 +15,6 @@ const ProjectDetail = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    setActiveSlide(0);
   }, [slug]);
 
   const currentIndex = allProjects.findIndex(p => p.slug === slug);
@@ -247,99 +245,20 @@ const ProjectDetail = () => {
       </section>
 
       {/* Gallery */}
-      {uniqueGalleryImages && uniqueGalleryImages.length > 1 && (
+      {uniqueGalleryImages.length > 1 && (
         <section className="py-32 bg-[#111]">
           <div className="max-w-[1400px] mx-auto px-6 lg:px-12 mb-12">
-            <div className="flex justify-between items-center">
-              <h2 className="text-4xl md:text-5xl font-semibold text-white tracking-tight">
-                Points forts.
-              </h2>
-              <div className="flex gap-3">
-                <button
-                  onClick={() => {
-                    if (carouselRef.current) {
-                      const scrollAmount = carouselRef.current.offsetWidth * 0.68;
-                      carouselRef.current.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
-                      setActiveSlide(prev => Math.max(0, prev - 1));
-                    }
-                  }}
-                  className="w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
-                >
-                  <ChevronLeft className="w-6 h-6" />
-                </button>
-                <button
-                  onClick={() => {
-                    if (carouselRef.current) {
-                      const scrollAmount = carouselRef.current.offsetWidth * 0.68;
-                      carouselRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-                      setActiveSlide(prev => Math.min(uniqueGalleryImages.length - 1, prev + 1));
-                    }
-                  }}
-                  className="w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
-                >
-                  <ChevronRight className="w-6 h-6" />
-                </button>
-              </div>
-            </div>
+            <h2 className="text-4xl md:text-5xl font-semibold text-white tracking-tight">
+              Points forts.
+            </h2>
           </div>
-
-          <div className="relative">
-            <div 
-              ref={carouselRef}
-              className="flex gap-4 overflow-x-auto snap-x snap-mandatory px-[16%] pb-8 cursor-grab active:cursor-grabbing"
-              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none', WebkitOverflowScrolling: 'touch' }}
-              onScroll={(e) => {
-                const container = e.target;
-                const scrollLeft = container.scrollLeft;
-                const cardWidth = container.offsetWidth * 0.68;
-                const newActiveSlide = Math.round(scrollLeft / cardWidth);
-                setActiveSlide(newActiveSlide);
-              }}
-            >
-              {uniqueGalleryImages.map((img, index) => (
-                <div 
-                  key={index}
-                  className="flex-shrink-0 snap-center cursor-pointer"
-                  style={{ width: '68%' }}
-                  onClick={() => setLightboxIndex(index)}
-                >
-                  <div className="relative rounded-3xl overflow-hidden bg-[#1a1a1a]">
-                    <div className="absolute top-0 left-0 right-0 z-10 p-6 md:p-8">
-                      <p className="text-white text-sm md:text-lg leading-relaxed max-w-lg">
-                        {highlightTexts[index % highlightTexts.length]}
-                      </p>
-                    </div>
-                    <div className="aspect-[16/10] relative">
-                      <img
-                        src={img}
-                        alt={`${project.title} - Vue ${index + 1}`}
-                        className="w-full h-full object-cover"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/20 to-transparent" />
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex justify-center gap-2 mt-8">
-              {uniqueGalleryImages.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => {
-                    if (carouselRef.current) {
-                      const cardWidth = carouselRef.current.offsetWidth * 0.68;
-                      carouselRef.current.scrollTo({ left: index * (cardWidth + 16), behavior: 'smooth' });
-                      setActiveSlide(index);
-                    }
-                  }}
-                  className={`h-2 rounded-full transition-all duration-300 ${
-                    index === activeSlide ? 'w-8 bg-white' : 'w-2 bg-white/30 hover:bg-white/50'
-                  }`}
-                />
-              ))}
-            </div>
-          </div>
+          <Coverflow
+            key={slug}
+            images={uniqueGalleryImages}
+            captions={highlightTexts}
+            title={project.title}
+            onOpen={setLightboxIndex}
+          />
         </section>
       )}
 
